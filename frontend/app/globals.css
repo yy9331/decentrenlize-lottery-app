@@ -1,0 +1,64 @@
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+.wheel-wrapper {
+  position: relative;
+  width: 280px;
+  height: 280px;
+}
+
+.wheel {
+  width: 100%;
+  height: 100%;
+  border-radius: 50%;
+  border: 8px solid #a855f7;
+  background: conic-gradient(
+    #7c3aed 0deg 36deg,
+    #6d28d9 36deg 72deg,
+    #7c3aed 72deg 108deg,
+    #6d28d9 108deg 144deg,
+    #7c3aed 144deg 180deg,
+    #6d28d9 180deg 216deg,
+    #7c3aed 216deg 252deg,
+    #6d28d9 252deg 288deg,
+    #7c3aed 288deg 324deg,
+    #6d28d9 324deg 360deg
+  );
+  transition: transform 4s cubic-bezier(0.17, 0.67, 0.12, 0.99);
+  position: relative;
+}
+
+.wheel::after {
+  content: "SPIN";
+  position: absolute;
+  top: 50%;
+  left: 50%;
+  transform: translate(-50%, -50%);
+  background: #fbbf24;
+  color: #0f172a;
+  font-weight: 700;
+  border-radius: 999px;
+  padding: 12px 20px;
+}
+
+.wheel-pointer {
+  position: absolute;
+  right: -4px;
+  top: 50%;
+  transform: translateY(-50%);
+  width: 0;
+  height: 0;
+  border-top: 16px solid transparent;
+  border-bottom: 16px solid transparent;
+  border-right: 24px solid #fbbf24; /* 改为 border-right，指向转盘内部（左侧） */
+}
+
+.wheel-label {
+  position: absolute;
+  color: #f8fafc;
+  font-weight: 600;
+  font-size: 16px;
+  text-shadow: 0 1px 2px rgba(0, 0, 0, 0.8);
+  user-select: none;
+}

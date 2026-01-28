@@ -1,0 +1,8 @@
+CREATE TABLE IF NOT EXISTS draw_history (
+  id BIGSERIAL PRIMARY KEY,
+  draw_id BIGINT NOT NULL,
+  lucky_number SMALLINT NOT NULL,
+  winner VARCHAR(64) NULL,
+  prize VARCHAR(32) NOT NULL,
+  drawn_at TIMESTAMP NOT NULL
+);
